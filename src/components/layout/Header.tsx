@@ -4,9 +4,10 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Search, Menu, Loader2 } from 'lucide-react';
+import { Search, Menu, Loader2, Bookmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useBookmarks } from '@/contexts/BookmarkContext';
 
 interface SearchResult {
   apps: Array<{
@@ -34,6 +35,7 @@ interface HeaderProps {
 
 export function Header({ onMenuClick }: HeaderProps) {
   const router = useRouter();
+  const { bookmarks } = useBookmarks();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -222,6 +224,18 @@ export function Header({ onMenuClick }: HeaderProps) {
             비교
           </Link>
         </nav>
+
+        {/* 북마크 버튼 */}
+        <Link href="/bookmarks" className="relative">
+          <Button variant="ghost" size="icon">
+            <Bookmark className="h-5 w-5" />
+            {bookmarks.length > 0 && (
+              <span className="absolute -top-1 -right-1 h-5 w-5 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center">
+                {bookmarks.length > 99 ? '99+' : bookmarks.length}
+              </span>
+            )}
+          </Button>
+        </Link>
 
         {/* 로그인 버튼 */}
         <Button variant="outline" size="sm">
