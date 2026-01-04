@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import { Header } from '@/components/layout/Header';
 import { ScreensClient } from './ScreensClient';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ScreensPage() {
   // 서버에서 데이터 가져오기
   const screens = await prisma.screen.findMany({

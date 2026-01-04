@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import { Header } from '@/components/layout/Header';
 import { AppsClient } from './AppsClient';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AppsPage() {
   // 서버에서 데이터 가져오기
   const apps = await prisma.app.findMany({
