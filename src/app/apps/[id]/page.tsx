@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { Header } from '@/components/layout/Header';
+import { FlowViewer } from '@/components/screens/FlowViewer';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
@@ -27,6 +28,19 @@ export default async function AppDetailPage({ params }: Props) {
     notFound();
   }
 
+  // Group screens by flowId
+  const flowGroups = app.screens.reduce((acc, screen) => {
+    const flowId = screen.flowId || 'ungrouped';
+    if (!acc[flowId]) {
+      acc[flowId] = [];
+    }
+    acc[flowId].push(screen);
+    return acc;
+  }, {} as Record<string, typeof app.screens>);
+
+  const flows = Object.entries(flowGroups).filter(([id]) => id !== 'ungrouped');
+  const ungroupedScreens = flowGroups['ungrouped'] || [];
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -52,6 +66,9 @@ export default async function AppDetailPage({ params }: Props) {
               <Badge variant="outline">
                 {PLATFORM_LABELS[app.platform as keyof typeof PLATFORM_LABELS] || app.platform}
               </Badge>
+              <Badge variant="outline">
+                {app.screens.length} screens
+              </Badge>
             </div>
             {app.description && (
               <p className="text-muted-foreground text-sm">{app.description}</p>
@@ -69,36 +86,64 @@ export default async function AppDetailPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Screenshots */}
-        <div className="mb-6">
-          <h2 className="text-xl font-semibold mb-4">
-            Screenshots ({app.screens.length})
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-          {app.screens.map((screen) => (
-            <div
-              key={screen.id}
-              className="relative aspect-[9/19.5] rounded-lg overflow-hidden bg-muted shadow-md hover:shadow-xl transition-shadow"
-            >
-              <Image
-                src={screen.imageUrl}
-                alt={`${app.name} screen ${screen.flowOrder}`}
-                fill
-                className="object-cover"
-                sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 16vw"
-              />
-              {screen.uiPattern && (
-                <div className="absolute bottom-2 left-2">
-                  <Badge variant="secondary" className="text-xs bg-black/60 text-white">
-                    {screen.uiPattern.replace('_', ' ')}
-                  </Badge>
+        {/* User Flows */}
+        {flows.length > 0 && (
+          <section className="mb-10">
+            <h2 className="text-xl font-semibold mb-4">User Flows</h2>
+            <div className="space-y-6">
+              {flows.map(([flowId, screens]) => (
+                <div key={flowId} className="bg-muted/30 rounded-lg p-4">
+                  <FlowViewer
+                    flowId={flowId}
+                    screens={screens.map(s => ({
+                      id: s.id,
+                      imageUrl: s.imageUrl,
+                      uiPattern: s.uiPattern,
+                      flowOrder: s.flowOrder,
+                    }))}
+                    appName={app.name}
+                  />
                 </div>
-              )}
+              ))}
             </div>
-          ))}
-        </div>
+          </section>
+        )}
+
+        {/* All Screenshots Grid */}
+        <section>
+          <h2 className="text-xl font-semibold mb-4">
+            All Screenshots ({app.screens.length})
+          </h2>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+            {app.screens.map((screen) => (
+              <div
+                key={screen.id}
+                className="relative aspect-[9/19.5] rounded-lg overflow-hidden bg-muted shadow-md hover:shadow-xl transition-shadow cursor-pointer"
+              >
+                <Image
+                  src={screen.imageUrl}
+                  alt={`${app.name} screen ${screen.flowOrder}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 16vw"
+                />
+                {screen.uiPattern && (
+                  <div className="absolute bottom-2 left-2">
+                    <Badge variant="secondary" className="text-xs bg-black/60 text-white">
+                      {screen.uiPattern.replace('_', ' ')}
+                    </Badge>
+                  </div>
+                )}
+                {screen.flowOrder && (
+                  <div className="absolute top-2 left-2 bg-black/70 text-white text-xs px-1.5 py-0.5 rounded">
+                    {screen.flowOrder}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
 
         {app.screens.length === 0 && (
           <div className="text-center py-12 text-muted-foreground">
