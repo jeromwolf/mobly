@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 앱 카테고리
+enum AppCategory {
+  finance
+  commerce
+  social
+  delivery
+  travel
+  utility
+  entertainment
+  health
+  education
+}
+
+// UI 패턴
+enum UIPattern {
+  login
+  signup
+  onboarding
+  home
+  search
+  profile
+  settings
+  checkout
+  product_detail
+  list
+  notification
+  modal
+  empty_state
+  error
+}
+
+// 플랫폼
+enum Platform {
+  ios
+  android
+  web
+}
+
+// 앱 정보
+model App {
+  id            String      @id @default(uuid())
+  name          String      @db.VarChar(100)
+  nameEn        String?     @map("name_en") @db.VarChar(100)
+  iconUrl       String?     @map("icon_url")
+  category      AppCategory
+  platform      Platform    @default(ios)
+  appStoreUrl   String?     @map("app_store_url")
+  playStoreUrl  String?     @map("play_store_url")
+  description   String?
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+
+  screens       Screen[]
+
+  @@map("apps")
+}
+
+// 스크린샷
+model Screen {
+  id            String     @id @default(uuid())
+  appId         String     @map("app_id")
+  imageUrl      String     @map("image_url")
+  thumbnailUrl  String?    @map("thumbnail_url")
+  uiPattern     UIPattern? @map("ui_pattern")
+  flowId        String?    @map("flow_id")
+  flowOrder     Int?       @map("flow_order")
+  createdAt     DateTime   @default(now()) @map("created_at")
+
+  app           App        @relation(fields: [appId], references: [id], onDelete: Cascade)
+  tags          ScreenTag[]
+  collectionScreens CollectionScreen[]
+
+  @@map("screens")
+}
+
+// 스크린 태그
+model ScreenTag {
+  id        String   @id @default(uuid())
+  screenId  String   @map("screen_id")
+  tag       String   @db.VarChar(50)
+
+  screen    Screen   @relation(fields: [screenId], references: [id], onDelete: Cascade)
+
+  @@unique([screenId, tag])
+  @@map("screen_tags")
+}
+
+// 사용자
+model User {
+  id          String       @id @default(uuid())
+  email       String       @unique
+  nickname    String?      @db.VarChar(50)
+  avatarUrl   String?      @map("avatar_url")
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  collections Collection[]
+
+  @@map("users")
+}
+
+// 컬렉션
+model Collection {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  name        String   @db.VarChar(100)
+  description String?
+  isPublic    Boolean  @default(false) @map("is_public")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  screens     CollectionScreen[]
+
+  @@map("collections")
+}
+
+// 컬렉션-스크린 연결
+model CollectionScreen {
+  collectionId String     @map("collection_id")
+  screenId     String     @map("screen_id")
+  addedAt      DateTime   @default(now()) @map("added_at")
+
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  screen       Screen     @relation(fields: [screenId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, screenId])
+  @@map("collection_screens")
+}
