@@ -216,10 +216,10 @@ export function Header({ onMenuClick }: HeaderProps) {
             앱
           </Link>
           <Link
-            href="/collections"
+            href="/compare"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            컬렉션
+            비교
           </Link>
         </nav>
 
