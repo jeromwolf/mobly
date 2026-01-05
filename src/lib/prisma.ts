@@ -9,7 +9,15 @@ const globalForPrisma = globalThis as unknown as {
 
 function createPrismaClient() {
   const connectionString = process.env.DATABASE_URL!;
-  const pool = new pg.Pool({ connectionString });
+
+  // Serverless 환경에 최적화된 연결 풀 설정
+  const pool = new pg.Pool({
+    connectionString,
+    max: 3, // 최대 연결 수 제한
+    idleTimeoutMillis: 10000, // 10초 후 유휴 연결 해제
+    connectionTimeoutMillis: 5000, // 5초 연결 타임아웃
+  });
+
   const adapter = new PrismaPg(pool);
 
   globalForPrisma.pool = pool;
@@ -19,8 +27,7 @@ function createPrismaClient() {
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma;
-}
+// 모든 환경에서 싱글톤 패턴 적용
+globalForPrisma.prisma = prisma;
 
 export default prisma;

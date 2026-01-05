@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mobly
+
+> Global App UI/UX Design Gallery - Discover design patterns from the world's best apps
+
+## About
+
+Mobly is a curated collection of mobile app screenshots and UI patterns. Browse designs from top apps worldwide including Korean and global favorites.
+
+**86 Apps | 596 Screens | 9 Categories**
+
+### Featured Apps
+- **Korea**: Toss, KakaoBank, Coupang, Naver, Musinsa, Olive Young, Karrot...
+- **Global**: Instagram, Spotify, Netflix, Uber, Discord, Slack, Pinterest...
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Database**: PostgreSQL (Azure)
+- **ORM**: Prisma
+- **Styling**: Tailwind CSS 4 + shadcn/ui
+- **Animation**: Framer Motion
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Set up environment
+cp .env.local.example .env.local
+# Edit .env.local with your database URL
+
+# Run database migrations
+npm run db:migrate
+
+# Seed the database
+npm run db:seed
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run db:seed` | Seed database with initial data |
+| `npm run db:migrate` | Run database migrations |
+| `npm run db:studio` | Open Prisma Studio |
 
-## Learn More
+## Data Collection
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Add popular Korean apps
+npx tsx scripts/add-popular-apps.ts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Add global apps
+npx tsx scripts/add-global-apps.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Features
 
-## Deploy on Vercel
+- Browse apps by category (Finance, Commerce, Social, etc.)
+- Filter screens by UI pattern (Login, Home, Settings, etc.)
+- Bookmark favorite screens
+- Compare up to 4 screens side-by-side
+- View screen flows within apps
+- Smooth scroll animations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Categories
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Finance, Commerce, Social, Delivery, Travel, Utility, Entertainment, Health, Education
+
+## License
+
+Private project.
+
+---
+
+Made with care by Kelly & Elon (Claude)

@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { prisma } from '@/lib/prisma';
 import { Header } from '@/components/layout/Header';
 import { ScreensClient } from './ScreensClient';
@@ -41,7 +42,9 @@ export default async function ScreensPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <ScreensClient initialScreens={formattedScreens} />
+      <Suspense fallback={<div className="flex-1 p-6">Loading...</div>}>
+        <ScreensClient initialScreens={formattedScreens} />
+      </Suspense>
     </div>
   );
 }

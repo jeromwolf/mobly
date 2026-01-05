@@ -10,6 +10,19 @@ export type AppCategory =
   | 'health'       // 건강/피트니스
   | 'education';   // 교육
 
+// 카테고리 배열 (유효성 검사용)
+export const APP_CATEGORIES: AppCategory[] = [
+  'finance',
+  'commerce',
+  'social',
+  'delivery',
+  'travel',
+  'utility',
+  'entertainment',
+  'health',
+  'education',
+];
+
 // UI 패턴
 export type UIPattern =
   | 'login'
