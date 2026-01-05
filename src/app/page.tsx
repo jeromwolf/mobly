@@ -14,12 +14,12 @@ export const dynamic = 'force-dynamic';
 
 // 카테고리 목록
 const categories = [
-  { name: '금융', slug: 'finance' },
-  { name: '커머스', slug: 'commerce' },
-  { name: '소셜', slug: 'social' },
-  { name: '배달/음식', slug: 'delivery' },
-  { name: '여행', slug: 'travel' },
-  { name: '유틸리티', slug: 'utility' },
+  { name: 'Finance', slug: 'finance' },
+  { name: 'Commerce', slug: 'commerce' },
+  { name: 'Social', slug: 'social' },
+  { name: 'Delivery', slug: 'delivery' },
+  { name: 'Travel', slug: 'travel' },
+  { name: 'Utility', slug: 'utility' },
 ];
 
 export default async function Home() {
@@ -54,9 +54,9 @@ export default async function Home() {
 
   // 통계 데이터
   const stats = [
-    { label: '앱', value: `${appCount}+`, icon: Smartphone },
-    { label: '스크린', value: `${screenCount}+`, icon: Layers },
-    { label: '컬렉션', value: '무제한', icon: Bookmark },
+    { label: 'Apps', value: `${appCount}+`, icon: Smartphone },
+    { label: 'Screens', value: `${screenCount}+`, icon: Layers },
+    { label: 'Collections', value: 'Unlimited', icon: Bookmark },
   ];
   return (
     <div className="min-h-screen bg-background">
@@ -69,33 +69,33 @@ export default async function Home() {
           <AnimatedHero>
             <AnimatedItem>
               <Badge variant="secondary" className="mb-4">
-                한국 앱 UI/UX 디자인 갤러리
+                Global App UI/UX Design Gallery
               </Badge>
             </AnimatedItem>
             <AnimatedItem>
               <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-                한국 인기 앱들의
+                Discover <span className="text-primary">Design Patterns</span>
                 <br />
-                <span className="text-primary">디자인 패턴</span>을 탐색하세요
+                from the World&apos;s Best Apps
               </h1>
             </AnimatedItem>
             <AnimatedItem>
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-                토스, 카카오뱅크, 쿠팡 등 한국 대표 앱들의 UI/UX를 분석하고
+                Browse UI/UX from Instagram, Toss, Spotify, and more.
                 <br />
-                실제 사례에서 디자인 영감을 얻으세요.
+                Get design inspiration from real-world examples.
               </p>
             </AnimatedItem>
             <AnimatedItem>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg">
                   <Link href="/screens">
-                    스크린 탐색하기
+                    Browse Screens
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
-                  <Link href="/apps">앱 둘러보기</Link>
+                  <Link href="/apps">Explore Apps</Link>
                 </Button>
               </div>
             </AnimatedItem>
@@ -123,7 +123,7 @@ export default async function Home() {
         <ScrollSection className="py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <ScrollReveal>
-              <h2 className="text-2xl font-bold mb-8">카테고리별 탐색</h2>
+              <h2 className="text-2xl font-bold mb-8">Browse by Category</h2>
             </ScrollReveal>
             <ScrollStagger className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {categories.map((category) => (
@@ -136,7 +136,7 @@ export default async function Home() {
                       {category.name}
                     </h3>
                     <p className="text-sm text-muted-foreground">
-                      {categoryCountMap[category.slug] || 0}개 앱
+                      {categoryCountMap[category.slug] || 0} apps
                     </p>
                   </Link>
                 </ScrollStaggerItem>
@@ -150,10 +150,10 @@ export default async function Home() {
           <div className="max-w-6xl mx-auto">
             <ScrollReveal>
               <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold">인기 앱</h2>
+                <h2 className="text-2xl font-bold">Popular Apps</h2>
                 <Button variant="ghost" asChild>
                   <Link href="/apps">
-                    전체 보기
+                    View All
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -195,17 +195,17 @@ export default async function Home() {
           <div className="max-w-2xl mx-auto text-center">
             <ScrollReveal>
               <h2 className="text-2xl font-bold mb-4">
-                디자인 영감을 저장하세요
+                Save Your Design Inspiration
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
               <p className="text-muted-foreground mb-8">
-                마음에 드는 스크린을 북마크에 저장하고 언제든지 확인하세요.
+                Bookmark your favorite screens and access them anytime.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <Button size="lg" asChild>
-                <Link href="/screens">스크린 탐색하기</Link>
+                <Link href="/screens">Start Browsing</Link>
               </Button>
             </ScrollReveal>
           </div>
@@ -217,12 +217,12 @@ export default async function Home() {
         <footer className="border-t py-8 px-4">
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground">
-              © 2026 Korean App Gallery. Made with ❤️
+              © 2026 Mobly. Made with care.
             </p>
             <div className="flex gap-4 text-sm text-muted-foreground">
-              <Link href="/about" className="hover:text-foreground transition-colors">소개</Link>
-              <Link href="/privacy" className="hover:text-foreground transition-colors">개인정보처리방침</Link>
-              <Link href="/terms" className="hover:text-foreground transition-colors">이용약관</Link>
+              <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
+              <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
+              <Link href="/terms" className="hover:text-foreground transition-colors">Terms</Link>
             </div>
           </div>
         </footer>

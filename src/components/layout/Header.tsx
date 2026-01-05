@@ -103,9 +103,8 @@ export function Header({ onMenuClick }: HeaderProps) {
 
         {/* 로고 */}
         <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-          <span className="text-primary">K</span>
-          <span className="hidden sm:inline">Korean App Gallery</span>
-          <span className="sm:hidden">KAG</span>
+          <span className="text-primary">M</span>
+          <span className="hidden sm:inline">Mobly</span>
         </Link>
 
         {/* 검색바 */}
@@ -118,7 +117,7 @@ export function Header({ onMenuClick }: HeaderProps) {
             )}
             <Input
               type="search"
-              placeholder="앱 또는 UI 패턴 검색..."
+              placeholder="Search apps or UI patterns..."
               className="pl-9 w-full"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -209,19 +208,19 @@ export function Header({ onMenuClick }: HeaderProps) {
             href="/screens"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            스크린
+            Screens
           </Link>
           <Link
             href="/apps"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            앱
+            Apps
           </Link>
           <Link
             href="/compare"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            비교
+            Compare
           </Link>
         </nav>
 
@@ -239,7 +238,7 @@ export function Header({ onMenuClick }: HeaderProps) {
 
         {/* 로그인 버튼 */}
         <Button variant="outline" size="sm">
-          로그인
+          Sign In
         </Button>
       </div>
     </header>

@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Korean App Gallery - 한국 앱 UI/UX 디자인 갤러리",
-  description: "토스, 카카오뱅크, 쿠팡 등 한국 인기 앱들의 UI/UX 디자인을 탐색하고 영감을 얻으세요.",
-  keywords: ["UI 디자인", "UX 디자인", "한국 앱", "모바일 디자인", "디자인 영감"],
+  title: "Mobly - Global App UI/UX Design Gallery",
+  description: "Discover design patterns from the world's best apps. Browse 86+ apps and 596+ screens from Toss, Instagram, Spotify, and more.",
+  keywords: ["UI design", "UX design", "mobile design", "app design", "design inspiration", "Mobbin alternative"],
 };
 
 export default function RootLayout({
@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko">
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
